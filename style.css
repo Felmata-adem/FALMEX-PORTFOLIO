@@ -1,0 +1,446 @@
+
+/* =================================
+   FALMEX PORTFOLIO WEBSITE
+   Advanced Neon Purple Design
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080610;
+    --surface: #120d20;
+    --purple: #a855f7;
+    --neon: #c084fc;
+    --white: #ffffff;
+    --text: #b9b2c9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #7e22ce;
+    filter: blur(180px);
+    opacity: 0.22;
+    top: -150px;
+    right: -100px;
+    z-index: -1;
+    animation: glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        transform: translate(0, 0);
+        opacity: 0.15;
+    }
+    to {
+        transform: translate(-100px, 100px);
+        opacity: 0.35;
+    }
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 6, 16, 0.8);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span,
+h1 span,
+h2 span {
+    color: var(--neon);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--neon);
+}
+
+.nav-button {
+    color: white;
+    text-decoration: none;
+    border: 1px solid var(--purple);
+    padding: 11px 22px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--purple);
+    box-shadow: 0 0 25px var(--purple);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: auto;
+    padding: 140px 6% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: slideUp 1s ease forwards;
+}
+
+.welcome {
+    color: var(--neon);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: var(--text);
+    line-height: 1.9;
+    max-width: 500px;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 15px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #7e22ce, #c084fc);
+    color: white;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px var(--purple);
+}
+
+.secondary-btn {
+    color: white;
+    border: 1px solid #7541a8;
+}
+
+.secondary-btn:hover {
+    background: rgba(168, 85, 247, 0.15);
+    transform: translateY(-5px);
+}
+
+/* ANIMATED CIRCLE */
+
+.hero-circle {
+    width: 320px;
+    height: 320px;
+    min-width: 320px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #9333ea, #2e1065, #c084fc);
+    box-shadow:
+        0 0 35px rgba(168, 85, 247, 0.5),
+        0 0 90px rgba(126, 34, 206, 0.25);
+    animation: float 4s ease-in-out infinite;
+}
+
+.circle-inner {
+    width: 285px;
+    height: 285px;
+    border-radius: 50%;
+    background: #10091b;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(255,255,255,0.15);
+}
+
+.circle-inner span {
+    font-size: 150px;
+    font-weight: 900;
+    color: var(--neon);
+    text-shadow: 0 0 35px var(--purple);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 110px 6%;
+    text-align: center;
+    border-top: 1px solid rgba(168, 85, 247, 0.12);
+}
+
+.section h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.section p {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: var(--text);
+    border-top: 1px solid rgba(168, 85, 247, 0.15);
+    font-size: 13px;
+}
+
+/* ENTRY ANIMATION */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-circle {
+        width: 240px;
+        height: 240px;
+        min-width: 240px;
+    }
+
+    .circle-inner {
+        width: 210px;
+        height: 210px;
+    }
+
+    .circle-inner span {
+        font-size: 110px;
+    }
+}
+
+@media (max-width: 420px) {
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .section h2 {
+        font-size: 32px;
+    }
+}
+
+
+/* FALMEX PROFILE PHOTO */
+
+.profile-image {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid #a855f7;
+    box-shadow:
+        0 0 20px #a855f7,
+        0 0 45px rgba(168, 85, 247, 0.6),
+        0 0 80px rgba(126, 34, 206, 0.3);
+    animation: float 4s ease-in-out infinite;
+    transition: 0.4s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px #c084fc;
+}
+
+@media (max-width: 850px) {
+    .profile-image {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+
+/* PROFESSIONAL GLASS CARDS */
+
+.info-card {
+    background: rgba(168, 85, 247, 0.07);
+    border: 1px solid rgba(192, 132, 252, 0.25);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 750px;
+    backdrop-filter: blur(15px);
+    transition: 0.4s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    border-color: #c084fc;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.25);
+}
+
+.info-card h3 {
+    color: #c084fc;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.info-card p {
+    margin: 10px 0;
+    color: #c5bad5;
+}
+
+.info-card a,
+#contact a {
+    color: #c084fc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.info-card a:hover,
+#contact a:hover {
+    color: white;
+    text-shadow: 0 0 12px #a855f7;
+}
+
+/* SECTION ANIMATION */
+
+.section {
+    position: relative;
+    overflow: hidden;
+}
+
+.section h2 {
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
